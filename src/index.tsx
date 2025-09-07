@@ -1,14 +1,44 @@
-import {
-  type TurboModule,
-  TurboModuleRegistry,
-} from 'react-native';
+import type { SystemLocale } from './NativeAppManager';
+import AppManager from './NativeAppManager';
 
-export interface Spec extends TurboModule {
-
-  restart(reason: string): void;
-  restartWithoutReason(): void;
-  exitApp(): void;
-  exitAppWithCode(code: number): void;
+export function restart(reason: string = ''): void {
+  if (reason) {
+    AppManager.restart(reason);
+  } else {
+    AppManager.restartWithoutReason();
+  }
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>('AppManager');
+export function restartWithoutReason(): void {
+  AppManager.restartWithoutReason();
+}
+
+export function exitApp(): void {
+  AppManager.exitApp();
+}
+
+export function exitAppWithCode(code: number = 0): void {
+  AppManager.exitAppWithCode(code);
+}
+
+
+
+// NEW: Get system locale
+export function getSystemLocale(): Promise<SystemLocale> {
+  return AppManager.getSystemLocale();
+}
+
+
+
+// Экспорт по умолчанию со всеми методами
+export default {
+
+
+  restart,
+  restartWithoutReason,
+  exitApp,
+  exitAppWithCode,
+
+  getSystemLocale,
+
+};

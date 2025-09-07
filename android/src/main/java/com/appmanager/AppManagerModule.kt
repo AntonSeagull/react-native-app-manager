@@ -45,7 +45,35 @@ class AppManagerModule(reactContext: ReactApplicationContext) :
         System.exit(code.toInt())
     }
 
-   
+     override fun getSystemLocale(promise: Promise) {
+        try {
+            val locale = Locale.getDefault()
+            val result = Arguments.createMap().apply {
+                putString("language", locale.language)
+                putString("country", locale.country)
+                putString("displayName", locale.displayName)
+                putString("displayLanguage", locale.displayLanguage)
+                putString("displayCountry", locale.displayCountry)
+                putString("iso3Language", locale.isO3Language)
+                putString("iso3Country", locale.isO3Country)
+                putString("variant", locale.variant)
+                putString("script", locale.script)
+                putString("tag", locale.toLanguageTag())
+            }
+            promise.resolve(result)
+        } catch (e: Exception) {
+            promise.reject("GET_SYSTEM_LOCALE_ERROR", e)
+        }
+    }
+
+    override fun getPlatformVersion(promise: Promise) {
+        try {
+            val version = android.os.Build.VERSION.RELEASE
+            promise.resolve(version)
+        } catch (e: Exception) {
+            promise.reject("GET_PLATFORM_VERSION_ERROR", e)
+        }
+    }
 
     override fun getReason(promise: Promise) {
         promise.resolve(restartReason)

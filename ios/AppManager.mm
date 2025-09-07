@@ -19,6 +19,29 @@ RCT_EXPORT_METHOD(restart:(NSString *)reason) {
     }
 }
 
+RCT_EXPORT_METHOD(getSystemLocale:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
+    @try {
+        NSLocale *currentLocale = [NSLocale currentLocale];
+        NSDictionary *localeDict = @{
+            @"language": [currentLocale objectForKey:NSLocaleLanguageCode] ?: @"",
+            @"country": [currentLocale objectForKey:NSLocaleCountryCode] ?: @"",
+            @"displayName": [currentLocale localizedStringForLocaleIdentifier:currentLocale.localeIdentifier] ?: @"",
+            @"displayLanguage": [currentLocale localizedStringForLanguageCode:[currentLocale objectForKey:NSLocaleLanguageCode]] ?: @"",
+            @"displayCountry": [currentLocale localizedStringForCountryCode:[currentLocale objectForKey:NSLocaleCountryCode]] ?: @"",
+            @"variant": [currentLocale objectForKey:NSLocaleVariantCode] ?: @"",
+            @"script": [currentLocale objectForKey:NSLocaleScriptCode] ?: @"",
+            @"tag": currentLocale.localeIdentifier ?: @"",
+            @"currencyCode": [currentLocale objectForKey:NSLocaleCurrencyCode] ?: @"",
+            @"currencySymbol": [currentLocale objectForKey:NSLocaleCurrencySymbol] ?: @"",
+            @"decimalSeparator": [currentLocale objectForKey:NSLocaleDecimalSeparator] ?: @"",
+            @"groupingSeparator": [currentLocale objectForKey:NSLocaleGroupingSeparator] ?: @""
+        };
+        resolve(localeDict);
+    } @catch (NSException *exception) {
+        reject(@"GET_SYSTEM_LOCALE_ERROR", exception.reason, nil);
+    }
+}
+
 RCT_EXPORT_METHOD(restartWithoutReason) {
     [self restart:@""];
 }
